@@ -1,0 +1,751 @@
+// ==================== THÊM DỮ LIỆU MỚI ====================
+use ecommerce_db;
+
+print("=====================================");
+print("ĐANG THÊM DỮ LIỆU MỚI...");
+print("=====================================");
+
+// ==================== 1. THÊM CATEGORIES ====================
+print("Thêm categories mới...");
+
+var categories = db.categories.insertMany([
+  {
+    name: "Laptops",
+    parentID: db.categories.findOne({ slug: "electronics" })._id,
+    slug: "laptops",
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    deletedAt: null
+  },
+  {
+    name: "Tablets",
+    parentID: db.categories.findOne({ slug: "electronics" })._id,
+    slug: "tablets",
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    deletedAt: null
+  },
+  {
+    name: "Accessories",
+    parentID: db.categories.findOne({ slug: "electronics" })._id,
+    slug: "accessories",
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    deletedAt: null
+  },
+  {
+    name: "Clothing",
+    parentID: null,
+    slug: "clothing",
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    deletedAt: null
+  },
+  {
+    name: "Men's Clothing",
+    parentID: db.categories.findOne({ slug: "clothing" })._id,
+    slug: "mens-clothing",
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    deletedAt: null
+  },
+  {
+    name: "Women's Clothing",
+    parentID: db.categories.findOne({ slug: "clothing" })._id,
+    slug: "womens-clothing",
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    deletedAt: null
+  },
+  {
+    name: "Home & Living",
+    parentID: null,
+    slug: "home-living",
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    deletedAt: null
+  },
+  {
+    name: "Furniture",
+    parentID: db.categories.findOne({ slug: "home-living" })._id,
+    slug: "furniture",
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    deletedAt: null
+  }
+]);
+
+print("✓ Đã thêm " + categories.insertedIds.length + " categories");
+
+// ==================== 2. THÊM BRANDS ====================
+print("Thêm brands mới...");
+
+var brands = db.brands.insertMany([
+  {
+    name: "Samsung",
+    slug: "samsung",
+    logo: "https://example.com/samsung-logo.png",
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    deletedAt: null
+  },
+  {
+    name: "Dell",
+    slug: "dell",
+    logo: "https://example.com/dell-logo.png",
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    deletedAt: null
+  },
+  {
+    name: "HP",
+    slug: "hp",
+    logo: "https://example.com/hp-logo.png",
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    deletedAt: null
+  },
+  {
+    name: "Nike",
+    slug: "nike",
+    logo: "https://example.com/nike-logo.png",
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    deletedAt: null
+  },
+  {
+    name: "Adidas",
+    slug: "adidas",
+    logo: "https://example.com/adidas-logo.png",
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    deletedAt: null
+  },
+  {
+    name: "Sony",
+    slug: "sony",
+    logo: "https://example.com/sony-logo.png",
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    deletedAt: null
+  },
+  {
+    name: "LG",
+    slug: "lg",
+    logo: "https://example.com/lg-logo.png",
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    deletedAt: null
+  },
+  {
+    name: "Xiaomi",
+    slug: "xiaomi",
+    logo: "https://example.com/xiaomi-logo.png",
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    deletedAt: null
+  }
+]);
+
+print("✓ Đã thêm " + brands.insertedIds.length + " brands");
+
+// ==================== 3. THÊM USERS ====================
+print("Thêm users mới...");
+
+var users = db.users.insertMany([
+  {
+    full_name: "Jane Smith",
+    username: "janesmith",
+    email: "jane@example.com",
+    password: "$2b$10$hashedpassword456",
+    sdt: "0987654321",
+    address: "456 Oak Ave, City",
+    date: new Date("1992-05-15"),
+    gender: "female",
+    avatar: "https://example.com/jane-avatar.jpg",
+    role: "user",
+    IsAdmin: false,
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    deletedAt: null
+  },
+  {
+    full_name: "Bob Johnson",
+    username: "bobjohnson",
+    email: "bob@example.com",
+    password: "$2b$10$hashedpassword789",
+    sdt: "0555123456",
+    address: "789 Pine Rd, City",
+    date: new Date("1988-11-30"),
+    gender: "male",
+    avatar: "https://example.com/bob-avatar.jpg",
+    role: "user",
+    IsAdmin: false,
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    deletedAt: null
+  },
+  {
+    full_name: "Admin User",
+    username: "admin",
+    email: "admin@example.com",
+    password: "$2b$10$adminhashedpassword",
+    sdt: "0111222333",
+    address: "999 Admin St, City",
+    date: new Date("1985-01-01"),
+    gender: "male",
+    avatar: "https://example.com/admin-avatar.jpg",
+    role: "admin",
+    IsAdmin: true,
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    deletedAt: null
+  },
+  {
+    full_name: "Alice Wonder",
+    username: "alicew",
+    email: "alice@example.com",
+    password: "$2b$10$alicepassword",
+    sdt: "0777888999",
+    address: "321 Maple Dr, City",
+    date: new Date("1995-09-20"),
+    gender: "female",
+    avatar: "https://example.com/alice-avatar.jpg",
+    role: "user",
+    IsAdmin: false,
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    deletedAt: null
+  }
+]);
+
+print("✓ Đã thêm " + users.insertedIds.length + " users");
+
+// ==================== 4. THÊM PRODUCTS ====================
+print("Thêm products mới...");
+
+// Lấy references
+var laptopsCat = db.categories.findOne({ slug: "laptops" });
+var tabletsCat = db.categories.findOne({ slug: "tablets" });
+var accessoriesCat = db.categories.findOne({ slug: "accessories" });
+var mensClothingCat = db.categories.findOne({ slug: "mens-clothing" });
+var womensClothingCat = db.categories.findOne({ slug: "womens-clothing" });
+var furnitureCat = db.categories.findOne({ slug: "furniture" });
+
+var samsungBrand = db.brands.findOne({ name: "Samsung" });
+var dellBrand = db.brands.findOne({ name: "Dell" });
+var hpBrand = db.brands.findOne({ name: "HP" });
+var nikeBrand = db.brands.findOne({ name: "Nike" });
+var adidasBrand = db.brands.findOne({ name: "Adidas" });
+var sonyBrand = db.brands.findOne({ name: "Sony" });
+var lgBrand = db.brands.findOne({ name: "LG" });
+var xiaomiBrand = db.brands.findOne({ name: "Xiaomi" });
+
+var products = db.products.insertMany([
+  // Laptops
+  {
+    name: "Dell XPS 13",
+    price: 1299.99,
+    description: "Premium laptop with InfinityEdge display",
+    type: "laptop",
+    categoryID: laptopsCat._id,
+    brandID: dellBrand._id,
+    color: ["silver", "black"],
+    version: "2024",
+    discount: 5,
+    rating: 4.7,
+    comment: [],
+    image: ["https://example.com/xps13-1.jpg", "https://example.com/xps13-2.jpg"],
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    deletedAt: null
+  },
+  {
+    name: "HP Spectre x360",
+    price: 1399.99,
+    description: "Convertible laptop with touchscreen",
+    type: "laptop",
+    categoryID: laptopsCat._id,
+    brandID: hpBrand._id,
+    color: ["nightfall black", "poseidon blue"],
+    version: "2024",
+    discount: 0,
+    rating: 4.6,
+    comment: [],
+    image: ["https://example.com/spectre-1.jpg", "https://example.com/spectre-2.jpg"],
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    deletedAt: null
+  },
+  
+  // Tablets
+  {
+    name: "Samsung Galaxy Tab S9",
+    price: 799.99,
+    description: "Premium Android tablet with S Pen",
+    type: "tablet",
+    categoryID: tabletsCat._id,
+    brandID: samsungBrand._id,
+    color: ["graphite", "beige"],
+    version: "256GB",
+    discount: 8,
+    rating: 4.5,
+    comment: [],
+    image: ["https://example.com/tabs9-1.jpg", "https://example.com/tabs9-2.jpg"],
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    deletedAt: null
+  },
+  {
+    name: "Xiaomi Pad 6",
+    price: 399.99,
+    description: "Budget-friendly powerful tablet",
+    type: "tablet",
+    categoryID: tabletsCat._id,
+    brandID: xiaomiBrand._id,
+    color: ["gray", "gold"],
+    version: "128GB",
+    discount: 10,
+    rating: 4.3,
+    comment: [],
+    image: ["https://example.com/mipad6-1.jpg", "https://example.com/mipad6-2.jpg"],
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    deletedAt: null
+  },
+  
+  // Clothing - Men
+  {
+    name: "Nike Air Max T-Shirt",
+    price: 49.99,
+    description: "Cotton t-shirt with Nike logo",
+    type: "clothing",
+    categoryID: mensClothingCat._id,
+    brandID: nikeBrand._id,
+    color: ["black", "white", "navy"],
+    version: "L",
+    discount: 0,
+    rating: 4.4,
+    comment: [],
+    image: ["https://example.com/nike-tshirt-1.jpg"],
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    deletedAt: null
+  },
+  {
+    name: "Adidas Running Shoes",
+    price: 89.99,
+    description: "Comfortable running shoes",
+    type: "shoes",
+    categoryID: mensClothingCat._id,
+    brandID: adidasBrand._id,
+    color: ["black/white", "blue/white"],
+    version: "42-45",
+    discount: 15,
+    rating: 4.8,
+    comment: [],
+    image: ["https://example.com/adidas-shoes-1.jpg"],
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    deletedAt: null
+  },
+  
+  // Clothing - Women
+  {
+    name: "Nike Yoga Pants",
+    price: 69.99,
+    description: "High-waist yoga pants",
+    type: "clothing",
+    categoryID: womensClothingCat._id,
+    brandID: nikeBrand._id,
+    color: ["black", "gray", "purple"],
+    version: "S/M/L",
+    discount: 0,
+    rating: 4.6,
+    comment: [],
+    image: ["https://example.com/nike-pants-1.jpg"],
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    deletedAt: null
+  },
+  
+  // Furniture
+  {
+    name: "Modern Office Chair",
+    price: 249.99,
+    description: "Ergonomic mesh office chair",
+    type: "furniture",
+    categoryID: furnitureCat._id,
+    brandID: null,
+    color: ["black", "gray"],
+    version: "Standard",
+    discount: 5,
+    rating: 4.2,
+    comment: [],
+    image: ["https://example.com/chair-1.jpg"],
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    deletedAt: null
+  }
+]);
+
+print("✓ Đã thêm " + products.insertedIds.length + " products");
+
+// ==================== 5. THÊM COUPONS ====================
+print("Thêm coupons mới...");
+
+var coupons = db.coupons.insertMany([
+  {
+    code: "SUMMER20",
+    name: "Summer Sale 20%",
+    description: "20% off for summer",
+    type: "percentage",
+    value: 20,
+    minOrder: 100,
+    maxOrder: 1000,
+    usageLimit: 500,
+    usageLimit_user: 1,
+    user_count: 0,
+    validFrom: new Date(),
+    validUntil: new Date(new Date().setMonth(new Date().getMonth() + 3)),
+    IsActive: true,
+    applicableTo: "all",
+    categoryID: null,
+    productID: null,
+    userID: null,
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    deletedAt: null
+  },
+  {
+    code: "FLASH50",
+    name: "Flash Sale 50K",
+    description: "50,000 VND off",
+    type: "fixed",
+    value: 50,
+    minOrder: 300,
+    maxOrder: 1000,
+    usageLimit: 200,
+    usageLimit_user: 1,
+    user_count: 0,
+    validFrom: new Date(),
+    validUntil: new Date(new Date().setDate(new Date().getDate() + 7)),
+    IsActive: true,
+    applicableTo: "category",
+    categoryID: db.categories.findOne({ slug: "electronics" })._id,
+    productID: null,
+    userID: null,
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    deletedAt: null
+  },
+  {
+    code: "VIP10",
+    name: "VIP Member 10%",
+    description: "Special discount for VIP members",
+    type: "percentage",
+    value: 10,
+    minOrder: 0,
+    maxOrder: null,
+    usageLimit: 100,
+    usageLimit_user: 3,
+    user_count: 0,
+    validFrom: new Date(),
+    validUntil: new Date(new Date().setFullYear(new Date().getFullYear() + 1)),
+    IsActive: true,
+    applicableTo: "user",
+    categoryID: null,
+    productID: null,
+    userID: db.users.findOne({ username: "admin" })._id,
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    deletedAt: null
+  }
+]);
+
+print("✓ Đã thêm " + coupons.insertedIds.length + " coupons");
+
+// ==================== 6. THÊM CAMPAIGNS ====================
+print("Thêm campaigns mới...");
+
+var electronicsCat = db.categories.findOne({ slug: "electronics" });
+var laptopsCatId = db.categories.findOne({ slug: "laptops" })._id;
+
+var campaigns = db.campaigns.insertMany([
+  {
+    name: "Back to School",
+    description: "Discount for students",
+    type: "percentage",
+    value: 10,
+    minOrderAmount: 200,
+    maxOrderAmount: 2000,
+    validFrom: new Date(),
+    validUntil: new Date(new Date().setMonth(new Date().getMonth() + 1)),
+    IsActive: true,
+    condition: {
+      newCustomerOnly: true,
+      minOrderQuantity: 1,
+      specificCategory: [laptopsCatId],
+      specificProduct: []
+    },
+    stats: {
+      totalOrder: 0,
+      totalRevenue: 0,
+      totalDiscount: 0
+    },
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    deletedAt: null
+  },
+  {
+    name: "Free Shipping Weekend",
+    description: "Free shipping for all orders",
+    type: "fixed",
+    value: 30,
+    minOrderAmount: 100,
+    maxOrderAmount: null,
+    validFrom: new Date(),
+    validUntil: new Date(new Date().setDate(new Date().getDate() + 3)),
+    IsActive: true,
+    condition: {
+      newCustomerOnly: false,
+      minOrderQuantity: 1,
+      specificCategory: [],
+      specificProduct: []
+    },
+    stats: {
+      totalOrder: 0,
+      totalRevenue: 0,
+      totalDiscount: 0
+    },
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    deletedAt: null
+  }
+]);
+
+print("✓ Đã thêm " + campaigns.insertedIds.length + " campaigns");
+
+// ==================== 7. THÊM CARTS ====================
+print("Thêm carts mới...");
+
+var janeUser = db.users.findOne({ username: "janesmith" });
+var bobUser = db.users.findOne({ username: "bobjohnson" });
+var aliceUser = db.users.findOne({ username: "alicew" });
+var dellXps = db.products.findOne({ name: "Dell XPS 13" });
+var samsungTab = db.products.findOne({ name: "Samsung Galaxy Tab S9" });
+var nikeShirt = db.products.findOne({ name: "Nike Air Max T-Shirt" });
+
+var carts = db.carts.insertMany([
+  {
+    userID: janeUser._id,
+    items: [
+      {
+        productID: samsungTab._id,
+        quantity: 1,
+        price: samsungTab.price
+      },
+      {
+        productID: nikeShirt._id,
+        quantity: 2,
+        price: nikeShirt.price
+      }
+    ],
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    deletedAt: null
+  },
+  {
+    userID: bobUser._id,
+    items: [
+      {
+        productID: dellXps._id,
+        quantity: 1,
+        price: dellXps.price
+      }
+    ],
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    deletedAt: null
+  },
+  {
+    userID: aliceUser._id,
+    items: [
+      {
+        productID: nikeShirt._id,
+        quantity: 3,
+        price: nikeShirt.price
+      }
+    ],
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    deletedAt: null
+  }
+]);
+
+print("✓ Đã thêm " + carts.insertedIds.length + " carts");
+
+// ==================== 8. THÊM ORDERS ====================
+print("Thêm orders mới...");
+
+var product1 = db.products.findOne({ name: "iPhone 15 Pro" });
+var product2 = db.products.findOne({ name: "Dell XPS 13" });
+var coupon = db.coupons.findOne({ code: "WELCOME10" });
+
+var orders = db.orders.insertMany([
+  {
+    userID: user._id,
+    fullnameID: "John Doe",
+    address: "123 Main St, City",
+    email: "john@example.com",
+    state: "delivered",
+    status: "paid",
+    items: [
+      {
+        productID: product1._id,
+        quantity: 1,
+        price: product1.price
+      }
+    ],
+    totalAmount: 999.99,
+    finalAmount: 899.99,
+    coupon: coupon._id,
+    paymentMethod: "card",
+    paymentInfo: {
+      transactionId: "TXN123456",
+      paidAt: new Date(new Date().setDate(new Date().getDate() - 5)),
+      details: {
+        cardLast4: "4242"
+      }
+    },
+    createdAt: new Date(new Date().setDate(new Date().getDate() - 5)),
+    updatedAt: new Date(new Date().setDate(new Date().getDate() - 5)),
+    deletedAt: null
+  },
+  {
+    userID: janeUser._id,
+    fullnameID: "Jane Smith",
+    address: "456 Oak Ave, City",
+    email: "jane@example.com",
+    state: "shipped",
+    status: "paid",
+    items: [
+      {
+        productID: product2._id,
+        quantity: 1,
+        price: product2.price
+      }
+    ],
+    totalAmount: 1299.99,
+    finalAmount: 1234.99,
+    coupon: null,
+    paymentMethod: "momo",
+    paymentInfo: {
+      transactionId: "MOMO789012",
+      paidAt: new Date(new Date().setDate(new Date().getDate() - 2))
+    },
+    createdAt: new Date(new Date().setDate(new Date().getDate() - 2)),
+    updatedAt: new Date(new Date().setDate(new Date().getDate() - 2)),
+    deletedAt: null
+  },
+  {
+    userID: aliceUser._id,
+    fullnameID: "Alice Wonder",
+    address: "321 Maple Dr, City",
+    email: "alice@example.com",
+    state: "pending",
+    status: "waiting_payment",
+    items: [
+      {
+        productID: nikeShirt._id,
+        quantity: 2,
+        price: nikeShirt.price
+      },
+      {
+        productID: samsungTab._id,
+        quantity: 1,
+        price: samsungTab.price
+      }
+    ],
+    totalAmount: 899.97,
+    finalAmount: 899.97,
+    coupon: null,
+    paymentMethod: "bank_transfer",
+    paymentInfo: null,
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    deletedAt: null
+  }
+]);
+
+print("✓ Đã thêm " + orders.insertedIds.length + " orders");
+
+// ==================== 9. THÊM ABOUTS ====================
+print("Thêm abouts mới...");
+
+var abouts = db.abouts.insertMany([
+  {
+    title: "Our Story",
+    content: "Founded in 2020, we aim to provide the best shopping experience...",
+    thumbnail: "https://example.com/our-story.jpg",
+    publishedAt: new Date("2024-01-01"),
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    deletedAt: null
+  },
+  {
+    title: "Shipping Policy",
+    content: "We offer free shipping for orders over $100...",
+    thumbnail: "https://example.com/shipping.jpg",
+    publishedAt: new Date("2024-01-15"),
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    deletedAt: null
+  },
+  {
+    title: "Return Policy",
+    content: "30-day return policy for all unused items...",
+    thumbnail: "https://example.com/returns.jpg",
+    publishedAt: new Date("2024-02-01"),
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    deletedAt: null
+  }
+]);
+
+print("✓ Đã thêm " + abouts.insertedIds.length + " abouts");
+
+// ==================== KẾT QUẢ ====================
+print("=====================================");
+print("✅ THÊM DỮ LIỆU THÀNH CÔNG!");
+print("=====================================");
+print("Tổng kết số lượng documents sau khi thêm:");
+print("categories: " + db.categories.countDocuments());
+print("brands: " + db.brands.countDocuments());
+print("users: " + db.users.countDocuments());
+print("products: " + db.products.countDocuments());
+print("carts: " + db.carts.countDocuments());
+print("coupons: " + db.coupons.countDocuments());
+print("campaigns: " + db.campaigns.countDocuments());
+print("orders: " + db.orders.countDocuments());
+print("abouts: " + db.abouts.countDocuments());
+print("=====================================");
+
+// Hiển thị một số dữ liệu mẫu
+print("\n📊 DANH SÁCH SẢN PHẨM MỚI:");
+db.products.find({}, { name: 1, price: 1, brandID: 1 }).limit(5).forEach(function(p) {
+  var brand = db.brands.findOne({ _id: p.brandID });
+  print(" - " + p.name + " | $" + p.price + " | " + (brand ? brand.name : "No Brand"));
+});
+
+print("\n📊 DANH SÁCH COUPON:");
+db.coupons.find({}, { code: 1, value: 1, type: 1 }).forEach(function(c) {
+  print(" - " + c.code + " | " + c.value + (c.type == "percentage" ? "%" : "K"));
+});
+
+print("\n📊 ĐƠN HÀNG GẦN ĐÂY:");
+db.orders.find({}, { fullnameID: 1, state: 1, finalAmount: 1 }).sort({ createdAt: -1 }).limit(3).forEach(function(o) {
+  print(" - " + o.fullnameID + " | " + o.state + " | $" + o.finalAmount);
+});
+
+print("=====================================");
